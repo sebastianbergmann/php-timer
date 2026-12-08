@@ -6,9 +6,10 @@ use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Type\DynamicMethodReturnTypeExtension;
+use PHPStan\Type\NeverType;
+use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPUnit\Framework\MockObject\MockBuilder;
-use function in_array;
 
 class MockBuilderDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension
 {
@@ -20,15 +21,18 @@ class MockBuilderDynamicReturnTypeExtension implements DynamicMethodReturnTypeEx
 
 	public function isMethodSupported(MethodReflection $methodReflection): bool
 	{
-		return !in_array(
-			$methodReflection->getName(),
-			[
-				'getMock',
-				'getMockForAbstractClass',
-				'getMockForTrait',
-			],
-			true,
-		);
+		// Only the fluent methods that return the builder itself, declared as self, static, or $this.
+		// The type of the object they are called on keeps the mocked class of MockBuilder<T>.
+		$builderType = new ObjectType(MockBuilder::class);
+		// never is a subtype of the builder too: a method that never returns, or getMock() on a final class.
+		foreach ($methodReflection->getVariants() as $variant) {
+			$returnType = $variant->getReturnType();
+			if ($returnType instanceof NeverType || !$builderType->isSuperTypeOf($returnType)->yes()) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	public function getTypeFromMethodCall(MethodReflection $methodReflection, MethodCall $methodCall, Scope $scope): Type

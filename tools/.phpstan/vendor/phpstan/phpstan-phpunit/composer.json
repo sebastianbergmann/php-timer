@@ -9,13 +9,13 @@
 	"require": {
 		"php": "^7.4 || ^8.0",
 		"phar-io/version": "^3.2",
-		"phpstan/phpstan": "^2.3.6"
+		"phpstan/phpstan": "^2.4.0"
 	},
 	"conflict": {
 		"phpunit/phpunit": "<7.0"
 	},
 	"require-dev": {
-		"nikic/php-parser": "^5",
+		"nikic/php-parser": "^5.9",
 		"php-parallel-lint/php-parallel-lint": "^1.2",
 		"phpstan/phpstan-deprecation-rules": "^2.0",
 		"phpstan/phpstan-strict-rules": "^2.0",
