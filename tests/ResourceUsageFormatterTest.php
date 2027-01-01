@@ -9,7 +9,6 @@
  */
 namespace SebastianBergmann\Timer;
 
-use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -22,9 +21,20 @@ final class ResourceUsageFormatterTest extends TestCase
 {
     private ResourceUsageFormatter $formatter;
 
+    /**
+     * @var array<mixed>
+     */
+    private array $server;
+
     protected function setUp(): void
     {
         $this->formatter = new ResourceUsageFormatter;
+        $this->server    = $_SERVER;
+    }
+
+    protected function tearDown(): void
+    {
+        $_SERVER = $this->server;
     }
 
     public function testCanFormatResourceUsage(): void
@@ -45,7 +55,6 @@ final class ResourceUsageFormatterTest extends TestCase
         );
     }
 
-    #[BackupGlobals(true)]
     #[TestDox('Cannot format resource usage since start of request when $_SERVER[\'REQUEST_TIME_FLOAT\'] is not available')]
     public function testCannotFormatResourceUsageSinceStartOfRequestWhenRequestTimeFloatIsNotAvailable(): void
     {
@@ -56,7 +65,6 @@ final class ResourceUsageFormatterTest extends TestCase
         $this->formatter->resourceUsageSinceStartOfRequest();
     }
 
-    #[BackupGlobals(true)]
     #[TestDox('Cannot format resource usage since start of request when $_SERVER[\'REQUEST_TIME_FLOAT\'] is not valid')]
     public function testCannotFormatResourceUsageSinceStartOfRequestWhenRequestTimeFloatIsNotValid(): void
     {
