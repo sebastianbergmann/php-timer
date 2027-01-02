@@ -16,12 +16,16 @@ $finder = PhpCsFixer\Finder::create()
 
 $config = new PhpCsFixer\Config;
 $config->setFinder($finder)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRiskyAllowed(true)
     ->setRules([
         'align_multiline_comment' => true,
         'array_indentation' => true,
         'array_push' => true,
         'array_syntax' => ['syntax' => 'short'],
+        'attribute_empty_parentheses' => [
+            'use_parentheses' => false,
+        ],
         'backtick_to_shell_exec' => true,
         'binary_operator_spaces' => [
             'operators' => [
@@ -143,6 +147,7 @@ $config->setFinder($finder)
             ],
         ],
         'native_type_declaration_casing' => true,
+        'new_expression_parentheses' => true,
         'new_with_parentheses' => [
             'anonymous_class' => false,
             'named_class' => false,
@@ -329,8 +334,8 @@ $config->setFinder($finder)
         'switch_case_space' => true,
         'switch_continue_to_break' => true,
         'ternary_operator_spaces' => true,
-        'ternary_to_elvis_operator' => true,
-        'ternary_to_null_coalescing' => true,
+        'ternary_to_elvis_operator' => false,
+        'ternary_to_null_coalescing' => false,
         'trailing_comma_in_multiline' => [
             'elements' => [
                 'arguments',
@@ -346,7 +351,7 @@ $config->setFinder($finder)
         ],
         'types_spaces' => true,
         'unary_operator_spaces' => true,
-        'visibility_required' => [
+        'modifier_keywords' => [
             'elements' => [
                 'const',
                 'method',
