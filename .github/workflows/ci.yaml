@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  COMPOSER_ROOT_VERSION: 9.0.x-dev
+  COMPOSER_ROOT_VERSION: 10.0.x-dev
   PHP_VERSION: 8.5
 
 permissions:
@@ -123,7 +123,6 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - 8.4
           - 8.5
           - 8.6
           - 8.7

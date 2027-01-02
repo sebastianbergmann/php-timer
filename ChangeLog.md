@@ -2,6 +2,12 @@
 
 All notable changes are documented in this file using the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## [10.0.0] - 2027-02-05
+
+### Removed
+
+* This component is no longer supported on PHP 8.4
+
 ## [9.0.0] - 2026-02-06
 
 ### Removed
@@ -151,6 +157,7 @@ All notable changes are documented in this file using the [Keep a CHANGELOG](htt
 
 * This component is no longer supported on PHP 5.3, PHP 5.4, PHP 5.5, PHP 5.6, and PHP 7.0
 
+[10.0.0]: https://github.com/sebastianbergmann/php-timer/compare/9.0...main
 [9.0.0]: https://github.com/sebastianbergmann/php-timer/compare/8.0...9.0.0
 [8.0.0]: https://github.com/sebastianbergmann/php-timer/compare/7.0...8.0.0
 [7.0.1]: https://github.com/sebastianbergmann/php-timer/compare/7.0.0...7.0.1
